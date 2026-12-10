@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/jpeg" href="/logo.jpeg">
+  <meta name="theme-color" content="#F7F3EC">
+  <link rel="canonical" href="https://arresalahinstitute.com/application">
+  <meta property="og:url" content="https://arresalahinstitute.com/application">
+  <title>Application Form | Arresalah Institute</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme:light; --footer-crop-desktop:190px; --footer-crop-mobile:220px; }
+    * { box-sizing:border-box; }
+    html,body { width:100%; min-width:320px; min-height:100%; margin:0; background:#F7F3EC; }
+    body { font-family:'Lora',Georgia,serif; }
+    .form-wrap { position:relative; width:100%; height:100vh; overflow:hidden; background:#F7F3EC; }
+    .form-frame { position:relative; z-index:1; display:block; width:100%; height:calc(100vh + var(--footer-crop-desktop)); min-height:calc(100vh + var(--footer-crop-desktop)); border:0; background:#F7F3EC; opacity:0; transition:opacity .4s ease; }
+    .form-frame.is-ready { opacity:1; }
+    .splash { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:19px; padding:24px; background:#F7F3EC; opacity:1; visibility:visible; transition:opacity .4s ease,visibility .4s ease; }
+    .splash.is-hiding { opacity:0; visibility:hidden; pointer-events:none; }
+    .splash-logo { display:block; width:clamp(92px,24vw,136px); height:auto; aspect-ratio:1; object-fit:contain; animation:logo-breathe 2.2s ease-in-out infinite; }
+    .splash-message { margin:0; color:#4A2000; font:500 clamp(17px,4vw,20px)/1.4 'Lora',Georgia,serif; text-align:center; }
+    .progress-track { width:min(190px,62vw); height:3px; overflow:hidden; border-radius:99px; background:rgba(107,53,16,.15); }
+    .progress-bar { width:38%; height:100%; border-radius:inherit; background:#D4881E; animation:progress 1.35s ease-in-out infinite; }
+    .watermark { position:absolute; z-index:3; top:50vh; left:50%; width:min(52vw,340px); height:auto; opacity:.06; filter:grayscale(1) sepia(.2); transform:translate(-50%,-50%) rotate(-12deg); pointer-events:none; user-select:none; }
+    .institute-credit { margin:0; padding:9px 8px 11px; color:#4A2000; font:500 13px/1.35 'Lora',Georgia,serif; text-align:center; }
+    .fallback { margin:4px 8px 8px; color:#6B3510; text-align:center; font-size:11px; line-height:1.35; }
+    .fallback a { color:#4A2000; text-underline-offset:2px; }
+    @keyframes progress { 0% { transform:translateX(-110%); } 100% { transform:translateX(370%); } }
+    @keyframes logo-breathe { 0%,100% { opacity:.82; transform:scale(.98); } 50% { opacity:1; transform:scale(1); } }
+    @media (max-width:700px) {
+      .form-frame { height:calc(100vh + var(--footer-crop-mobile)); min-height:calc(100vh + var(--footer-crop-mobile)); }
+    }
+    @media (max-width:380px) { .watermark { width:58vw; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="form-wrap">
+      <iframe class="form-frame" id="application-form" title="Arresalah Institute application form" src="https://docs.google.com/forms/d/e/1FAIpQLSeIoQIldbCWE91ZOkMVv_YtaR5Auo6KEE-mu2YVTepztlSD3w/viewform?embedded=true" loading="lazy" scrolling="auto"></iframe>
+      <img class="watermark" src="/logo.jpeg" alt="" aria-hidden="true" width="560" height="560">
+    </div>
+    <p class="institute-credit">© Arresalah Institute</p>
+    <p class="fallback">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeIoQIldbCWE91ZOkMVv_YtaR5Auo6KEE-mu2YVTepztlSD3w/viewform" target="_blank" rel="noopener noreferrer">Open it here</a></p>
+  </main>
+  <div class="splash" id="application-splash" role="status" aria-live="polite">
+    <img class="splash-logo" src="/logo.jpeg" alt="Arresalah Institute" width="560" height="560">
+    <p class="splash-message">Preparing your application…</p>
+    <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+  </div>
+  <script>
+    const MODE = "redirect"; // or "embed"
+    const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeIoQIldbCWE91ZOkMVv_YtaR5Auo6KEE-mu2YVTepztlSD3w/viewform";
+    const EMBED_URL = FORM_URL + "?embedded=true";
+    const iframe = document.getElementById('application-form');
+    const splash = document.getElementById('application-splash');
+
+    if (MODE === "redirect") {
+      window.setTimeout(function () { window.location.replace(FORM_URL); }, 1200);
+    } else {
+      let splashDismissed = false;
+      function revealForm() {
+        if (splashDismissed) return;
+        splashDismissed = true;
+        iframe.classList.add('is-ready');
+        splash.classList.add('is-hiding');
+        window.setTimeout(function () { splash.style.display = 'none'; }, 400);
+      }
+      iframe.src = EMBED_URL;
+      iframe.addEventListener('load', revealForm, { once:true });
+      window.setTimeout(revealForm, 8000);
+    }
+  </script>
+</body>
+</html>
